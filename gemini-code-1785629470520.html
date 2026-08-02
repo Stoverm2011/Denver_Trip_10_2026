@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steamboat Springs 3-Day Trip Itinerary</title>
+    <style>
+        :root {
+            --primary: #2c5e3b;
+            --accent: #d97706;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 750px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #1e3a29, #2c5e3b);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0 0 8px 0; font-size: 1.8rem; }
+        header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+
+        .progress-bar-container {
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            height: 12px;
+            width: 100%;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: var(--accent);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .day-header {
+            background-color: #f1f5f9;
+            padding: 16px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-list { list-style: none; padding: 0; margin: 0; }
+
+        .item-row {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+        }
+
+        .item-row:last-child { border-bottom: none; }
+
+        .item-header {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            cursor: pointer;
+            gap: 12px;
+        }
+
+        .item-header:hover { background-color: #f8fafc; }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .item-title {
+            flex-grow: 1;
+            font-weight: 500;
+        }
+
+        .completed .item-title {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .tag-flight { background: #dbeafe; color: #1e40af; }
+        .tag-hotel { background: #fef3c7; color: #92400e; }
+        .tag-activity { background: #dcfce7; color: #166534; }
+        .tag-dining { background: #fee2e2; color: #991b1b; }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .item-details {
+            padding: 0 16px 14px 48px;
+            font-size: 0.9rem;
+            color: #475569;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .item-details.show { display: block; }
+
+        .notes {
+            margin-top: 6px;
+            font-style: italic;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Steamboat Springs October Trip</h1>
+        <p>October 15–18 • Parents' Getaway • Sheraton Steamboat Resort</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </header>
+
+    <!-- DAY 1 -->
+    <div class="day-card">
+        <div class="day-header">
+            <span>Day 1: Thursday, Oct 15 – Arrival & Mountain Drive</span>
+            <span style="font-size:0.85rem; font-weight:normal; color:#64748b;">DEN &rarr; Steamboat</span>
+        </div>
+        <ul class="item-list">
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Arrival at DEN – United UA 1666 (9:01 AM)</span>
+                    <span class="tag tag-flight">Flight</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    Flight departs CVG at 8:00 AM EST and arrives non-stop at DEN at 9:01 AM MST. Collect luggage and pick up rental SUV.
+                </div>
+            </li>
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Lunch Stop & Scenic Drive via I-70 W / US-40 W</span>
+                    <span class="tag tag-activity">Drive</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    Stop for a light lunch in Silverthorne or Kremmling before crossing Rabbit Ears Pass into the Yampa Valley (~3.5 to 4 hours total driving time).
+                </div>
+            </li>
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Check-in at Sheraton Steamboat Resort Villas</span>
+                    <span class="tag tag-hotel">Hotel</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    2200 Village Inn Ct. Check in (~3:00 PM - 4:00 PM), unpack, and relax after the journey.
+                </div>
+            </li>
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Dinner: Ore House at the Pine Grove (6:30 PM)</span>
+                    <span class="tag tag-dining">Dinner</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    1465 Pine Grove Rd. A classic Western steakhouse in a historic barn. Famous for slow-roasted prime rib, hand-cut steaks, and garlic bread.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-card">
+        <div class="day-header">
+            <span>Day 2: Friday, Oct 16 – Waterfalls, River Walk & Hot Springs</span>
+            <span style="font-size:0.85rem; font-weight:normal; color:#64748b;">Steamboat Highlights</span>
+        </div>
+        <ul class="item-list">
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Breakfast at Creekside Café & Grill</span>
+                    <span class="tag tag-dining">Dining</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    136 11th St. Scratch-made biscuits, eggs benedict, and specialty coffees along Soda Creek in downtown.
+                </div>
+            </li>
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Fish Creek Falls Overlook</span>
+                    <span class="tag tag-activity">Activity</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    Paved, short 1/4-mile accessible trail leading to a direct overlook of the 280-foot waterfall.
+                </div>
+            </li>
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Yampa River Botanic Park Stroll</span>
+                    <span class="tag tag-activity">Activity</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    Flat, easy pathways through 50+ alpine garden displays surrounding serene ponds along the Yampa River.
+                </div>
+            </li>
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Strawberry Park Natural Hot Springs</span>
+                    <span class="tag tag-activity">Relax</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    Natural thermal mineral pools tucked in the pine forest. Advance online reservations required for daytime slots.
+                </div>
+            </li>
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Dinner: E3 Chophouse (7:00 PM)</span>
+                    <span class="tag tag-dining">Dinner</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    701 Yampa St. Riverfront upscale steakhouse serving ranch-raised beef, fine seafood, and heated outdoor seating along the river.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-card">
+        <div class="day-header">
+            <span>Day 3: Saturday, Oct 17 – Downtown & Fine Dining</span>
+            <span style="font-size:0.85rem; font-weight:normal; color:#64748b;">Culture & Dining</span>
+        </div>
+        <ul class="item-list">
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Breakfast at Freshies Restaurant</span>
+                    <span class="tag tag-dining">Dining</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    595 S Lincoln Ave. Famous giant homemade cinnamon rolls, specialty pancakes, and hearty breakfast scrambles.
+                </div>
+            </li>
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Downtown Boutiques & Tread of Pioneers Museum</span>
+                    <span class="tag tag-activity">Culture</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    Explore Lincoln Avenue's local shops and visit the museum housed in a 1901 Victorian home highlighting Ute and skiing heritage.
+                </div>
+            </li>
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Dinner: Café Diva (6:30 PM)</span>
+                    <span class="tag tag-dining">Dinner</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    1855 Ski Time Square Dr. Located steps from your room at the Sheraton. Premier fine-dining offering seasonal wild game, fresh seafood, and an extensive wine list.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- DEPARTURE DAY -->
+    <div class="day-card">
+        <div class="day-header">
+            <span>Day 4: Sunday, Oct 18 – Departure</span>
+            <span style="font-size:0.85rem; font-weight:normal; color:#64748b;">Steamboat &rarr; DEN</span>
+        </div>
+        <ul class="item-list">
+            <li class="item-row">
+                <div class="item-header">
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span class="item-title">Check-out & Return Drive to DEN</span>
+                    <span class="tag tag-flight">Flight</span>
+                    <button class="toggle-btn" onclick="toggleDetails(this)">&#9660;</button>
+                </div>
+                <div class="item-details">
+                    Allow ~4 hours for the mountain drive back to Denver International Airport plus standard airport check-in time.
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function toggleDetails(btn) {
+        const details = btn.parentElement.nextElementSibling;
+        const isShown = details.classList.contains('show');
+        details.classList.toggle('show');
+        btn.innerHTML = isShown ? '&#9660;' : '&#9650;';
+    }
+
+    function toggleCheck(checkbox) {
+        const row = checkbox.closest('.item-row');
+        if (checkbox.checked) {
+            row.classList.add('completed');
+        } else {
+            row.classList.remove('completed');
+        }
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const total = document.querySelectorAll('input[type="checkbox"]').length;
+        const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+        const percentage = Math.round((checked / total) * 100);
+        document.getElementById('progressBar').style.width = percentage + '%';
+    }
+</script>
+</body>
+</html>
